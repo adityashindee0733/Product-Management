@@ -130,7 +130,9 @@ On startup, `DataInitializer` idempotently seeds:
 
 ## Running the Application
 
-Using Maven Wrapper:
+### 1. Start the Backend (Spring Boot on port `8081`)
+
+Using Maven Wrapper from the project root:
 
 **Windows (PowerShell / CMD):**
 ```powershell
@@ -142,7 +144,25 @@ Using Maven Wrapper:
 ./mvnw spring-boot:run
 ```
 
-The application starts on `http://localhost:8081`.
+The backend API starts on `http://localhost:8081`.
+
+### 2. Start the Frontend (React + Vite + Bootstrap on port `5173`)
+
+Open a second terminal in the `frontend` directory:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+The frontend opens at `http://localhost:5173` and proxies `/api/*` requests to `http://localhost:8081`.
+
+To build the frontend for production:
+```powershell
+cd frontend
+npm run build
+```
 
 ---
 
